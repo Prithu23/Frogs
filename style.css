@@ -1,0 +1,221 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Import elegant font */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* Body with pond background */
+body {
+    background-image: url('background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Crimson Text', 'Georgia', serif;
+    overflow: hidden;
+}
+
+/* Main container */
+.pond-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+
+/* Title - elegant and cottagecore */
+.title {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #f5f5dc; /* Cream from palette */
+    font-size: 3.5rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-style: italic;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+    letter-spacing: 2px;
+}
+
+/* Pond container for frogs */
+.pond {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Individual Frog - positioned absolutely */
+
+.frog {
+    position: absolute;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    z-index: 5;
+    width: 70px;  /* Match the image width */
+    height: 70px;
+}
+
+.frog:hover {
+    transform: scale(1.08);
+}
+
+/* Frog placeholder (will be replaced with your drawings) */
+.frog-emoji {
+    width: 100%;
+    height: 100%;
+    background: rgba(166, 198, 152, 0.6); /* Soft sage green from palette */
+    border-radius: 50%;
+    border: 3px solid #6b8e5f; /* Darker sage */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #f5f5dc;
+    font-family: 'Crimson Text', serif;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Bobble animation when frog croaks - subtle and elegant */
+.frog.croaking .frog-emoji {
+    animation: gentleBobble 0.5s ease-in-out;
+}
+
+@keyframes gentleBobble {
+    0%, 100% {
+        transform: scale(1) translateY(0);
+    }
+    25% {
+        transform: scale(1.05) translateY(-8px);
+    }
+    50% {
+        transform: scale(0.98) translateY(0);
+    }
+    75% {
+        transform: scale(1.03) translateY(-4px);
+    }
+}
+
+/* Subtle glow when clicked - cottagecore style */
+.frog.croaking .frog-emoji {
+    border-color: #a6c698; /* Light mint green */
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.2),
+        0 0 20px rgba(166, 198, 152, 0.4);
+}
+
+/* === POSITION EACH FROG ON LILY PADS === */
+.frog1 {
+    top: 20%;
+    left: 15%;
+}
+
+.frog2 {
+    top: 35%;
+    left: 30%;
+}
+
+.frog3 {
+    top: 25%;
+    left: 50%;
+}
+
+.frog4 {
+    top: 45%;
+    left: 65%;
+}
+
+.frog5 {
+    top: 60%;
+    left: 20%;
+}
+
+.frog6 {
+    top: 70%;
+    left: 45%;
+}
+
+.frog7 {
+    top: 55%;
+    left: 75%;
+}
+
+/* Soft ripple effect - vintage style */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(166, 198, 152, 0.2);
+    border: 2px solid rgba(245, 245, 220, 0.3);
+    width: 0;
+    height: 0;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: softRipple 1s ease-out;
+    pointer-events: none;
+}
+
+@keyframes softRipple {
+    to {
+        width: 120px;
+        height: 120px;
+        opacity: 0;
+    }
+}
+
+/* Playing state - frog raises up */
+.frog.playing {
+    transform: translateY(-15px) scale(1.05);
+    z-index: 10;
+}
+
+.frog.playing:hover {
+    transform: translateY(-15px) scale(1.1);
+}
+
+.frog.playing .frog-emoji {
+    border-color: #f5f5dc; /* Cream color when active */
+    box-shadow: 
+        0 8px 20px rgba(0, 0, 0, 0.3),
+        0 0 25px rgba(166, 198, 152, 0.6);
+    background: rgba(166, 198, 152, 0.8); /* Brighter when playing */
+}
+
+/* Keep the croaking animation smooth */
+.frog.playing.croaking .frog-emoji {
+    animation: gentleBobble 0.5s ease-in-out;
+}
+
+.frog-placeholder {
+    width: 80px;
+    height: 80px;
+    background: rgba(166, 198, 152, 0.4);
+    border-radius: 50%;
+    border: 2px dashed #6b8e5f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #f5f5dc;
+    font-family: 'Crimson Text', serif;
+}
+
+/* Frog image styling - SMALLER SIZE */
+.frog-img {
+    width: 70px;  /* Smaller! */
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    transition: all 0.2s ease;
+}
+
+.frog:hover .frog-img {
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+}
